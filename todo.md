@@ -18,6 +18,18 @@
 16. ✅ Intégration continue GitHub en échec à chaque envoi (macOS) — v2026.11.0.37.
 17. ✅ Intégration continue ramenée à Windows seul (règle globale « tests multiplateforme ») — v2026.11.0.38.
 18. ✅ Matrice 3 OS rétablie sur GitHub ; tests locaux sur Windows seul — v2026.11.0.39.
+19. ✅ Publication par Trusted Publishing (OIDC), plus aucun PAT — v2026.11.0.40.
+20. ⬜ Frank : enregistrer la politique Trusted Publishing sur la Marketplace (éditeur electropol-fr) et sur open-vsx.org — dépôt `FrankSAURET/drawio-diagrams-editor`, flux `publier.yml`, environnement `marketplace`. Sans elle, la première publication échoue.
+
+# v2026.11.0.40 — Publication par Trusted Publishing, aucun PAT
+
+1. ✅ `@vscode/vsce` figée à **4.1.1** (au lieu de `^3.2.1`) et `ovsx` à **1.3.0** (au lieu de `^0.1.0-next`), versions exactes. `api-version=7.2-preview.1` vérifié dans `oidc.js`.
+2. ✅ Nouveau flux [publier.yml](.github/workflows/publier.yml), recopié de Kablix : étiquette `v<version>` → approbation (environnement `marketplace`) → Marketplace (`--oidc`) puis Open VSX (`--trusted-publishing`), `--skip-duplicate`, actions figées par SHA, sous-module `drawio` récupéré.
+3. ✅ [publier.mjs](scripts/publier.mjs) remplacé par celui de Kablix : ne publie plus, vérifie puis pose et envoie l'étiquette ; `--dry-run` construit le `.vsix`.
+4. ✅ [deploy.yml](.github/workflows/deploy.yml) neutralisé : l'étape `build-and-publish` (secret `MARKETPLACE_TOKEN`) retirée, reste lint + construction + `.vsix` en pièce jointe. [build-and-publish.ts](scripts/build-and-publish.ts) marqué obsolète.
+5. ✅ [CLAUDE.md](CLAUDE.md) créé : section « Publication — Trusted Publishing, AUCUN PAT ».
+6. ℹ️ Essai `yarn publier --dry-run` : refusé par le garde-fou (tête du CHANGELOG « 2026.11.1 (prochaine publication) »), comportement voulu. Construction vérifiée avec la même commande `vsce package` 4.1.1 : `.vsix` de 21,87 Mo, 2411 fichiers.
+7. ℹ️ Lot sans code d'extension : pas de `.vsix` installé, pas d'entrée CHANGELOG.
 
 # v2026.11.0.39 — Intégration continue : retour aux 3 OS
 

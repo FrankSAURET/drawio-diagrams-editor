@@ -1,4 +1,7 @@
-name: Deploy
+# NEUTRALISÉ le 02/12/2026 : ce flux publiait sur le Marketplace avec le secret MARKETPLACE_TOKEN (PAT),
+# supprimé ce jour-là. La publication passe désormais par publier.yml (Trusted Publishing, OIDC, aucun PAT).
+# Ne reste que la construction du .vsix, lancée à la main, sans rien publier.
+name: Deploy (construction seule, sans publication)
 on:
   workflow_dispatch:
 
@@ -6,7 +9,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -22,13 +25,10 @@ jobs:
           node-version: "22"
       - run: yarn install --frozen-lockfile
       - run: yarn lint
-      - run: yarn run-script build-and-publish
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VSCE_PAT: ${{ secrets.MARKETPLACE_TOKEN }}
-          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+      # Construit drawio-diagrams-editor-<buildNumber>.vsix (scripts/package-vsix.mjs).
+      - run: yarn build
       - name: Upload Artifacts
         uses: actions/upload-artifact@v5
         with:
           name: extension
-          path: dist/extension.vsix
+          path: "*.vsix"

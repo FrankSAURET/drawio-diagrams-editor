@@ -1,3 +1,5 @@
+// OBSOLÈTE depuis le 02/12/2026 : script hérité de l'amont, qui publiait avec un PAT (VSCE_PAT).
+// Les PAT sont supprimés ; plus aucun flux ne l'appelle. Publication : yarn publier → publier.yml (OIDC).
 import { readFile, writeFile } from "fs/promises";
 import { join, resolve } from "path";
 import { SemanticVersion } from "@hediet/semver";
